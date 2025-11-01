@@ -1,0 +1,96 @@
+:root{
+  --bg:#f7f9fc;
+  --accent:#2563eb;
+  --muted:#6b7280;
+}
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Roboto,Arial;margin:0;background:var(--bg);color:#111}
+header{padding:16px 24px;border-bottom:1px solid #e6eef8;background:#fff}
+.main-layout{padding:16px 24px}
+.knap-layout{display:flex;gap:20px;padding:16px}
+.left-panel{width:340px;display:flex;flex-direction:column;gap:12px;align-self:flex-start;position:relative;z-index:2}
+.right-panel{flex:1;display:flex;flex-direction:column;gap:12px;align-self:flex-start;position:relative;z-index:1}
+.panel{background:#fff;padding:14px;border-radius:8px;box-shadow:0 1px 3px rgba(16,24,40,0.04)}
+.controls-panel h2,.items-panel h2,.dp-panel h2{margin:0 0 8px 0}
+.field-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.field-row label{display:flex;flex-direction:column;font-size:13px}
+.actions-row button{padding:8px 12px}
+.primary{background:#0ea5a4;color:#fff;border:none;padding:8px 12px;border-radius:6px}
+.items-panel ul{list-style:none;margin:0;padding:0}
+.items-panel li{display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid #f1f5f9}
+.item-badge{background:#eef2ff;color:#1e40af;padding:4px 8px;border-radius:999px;font-size:13px}
+.dp-panel{overflow:auto;max-height:calc(100vh - 200px);} /* Prevent DP panel from expanding over the inputs: limit height and allow internal scrolling */
+#table-container{overflow:auto;max-width:100%}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #e6eef8;padding:6px;text-align:center;min-width:44px}
+thead th{background:#f8fafc}
+.cell-active{background:#fff7ed}
+.cell-updated{background:#dcfce7}
+.cell-chosen{background:#fee2e2}
+.backtrack-panel #chosen-list{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.chosen-item{background:#fde68a;padding:6px 10px;border-radius:6px}
+
+/* play controls */
+.play-controls button{padding:8px 12px}
+.speed input{width:140px}
+
+/* new layout for play controls: stack speed under play */
+.play-controls{display:flex;justify-content:space-between;align-items:flex-start}
+.play-group{display:flex;flex-direction:column;gap:8px}
+.play-buttons{display:flex;gap:8px}
+.controls-group{display:flex;gap:8px;align-items:center}
+.speed-row .speed{display:flex;align-items:center;gap:8px}
+.speed-row .speed input{width:160px}
+
+/* Algorithm panel styling */
+.algo-panel{max-height:320px;overflow:auto}
+.algo-panel h3{margin-top:0}
+.algo-scroll{font-size:14px;line-height:1.4}
+.algo-scroll pre{background:#0f172a;color:#e6f0ff;padding:10px;border-radius:6px;overflow:auto}
+.algo-scroll code{white-space:pre}
+
+/* small icon next to Value input */
+/* value-icon removed */
+
+@media (max-width:900px){
+  .knap-layout{flex-direction:column}
+  .left-panel{width:100%}
+}
+.controls{background:#fff;padding:12px;border-radius:8px;box-shadow:0 1px 3px rgba(16,24,40,0.04)}
+.controls .row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.items{background:#fff;padding:12px;border-radius:8px}
+.visualization{background:#fff;padding:12px;border-radius:8px}
+.item-inputs button{background:#059669}
+.item-inputs input{width:84px}
+.controls small.muted{margin-left:4px}
+
+/* Make the Add Item button more prominent */
+#add-item{
+  background:#059669;
+  color:white;
+  border:none;
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:700;
+}
+
+@media (max-width:600px){
+  .item-inputs{flex-wrap:wrap}
+  .item-inputs input{width:48%}
+  #add-item{width:100%;margin-top:6px}
+}
+input,select,button{font:inherit;padding:8px;border:1px solid #d1d5db;border-radius:6px}
+button{background:var(--accent);color:white;border:none;cursor:pointer}
+button[disabled]{opacity:0.5;cursor:not-allowed}
+#table-container{overflow:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #e6eef8;padding:8px;text-align:center;min-width:40px}
+.cell-current{background:#fff7ed}
+.cell-updated{background:#d1fae5}
+.chosen{background:#fee2e2}
+/* legacy result */
+#result{margin-top:8px;font-weight:600}
+
+@media (max-width:800px){
+  main{grid-template-columns:1fr;}
+}

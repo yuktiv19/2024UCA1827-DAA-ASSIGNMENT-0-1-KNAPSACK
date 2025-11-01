@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>0-1 Knapsack Visualizer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>0-1 Knapsack Visualizer</h1>
+      <p>Watch dynamic programming fill the table and show which items are selected.</p>
+    </header>
+
+    <main class="knap-layout">
+      <aside class="left-panel">
+        <section class="panel controls-panel">
+          <h2>Inputs</h2>
+          <div class="field-row">
+            <label>Capacity
+              <input id="capacity" type="number" value="10" min="1" />
+            </label>
+            <button id="set-capacity">Set</button>
+          </div>
+
+          <div class="field-row">
+            <label>Weight <input id="item-weight" type="number" value="1" min="1" /></label>
+            <label>Value <input id="item-value" type="number" value="0" min="0" /></label>
+          </div>
+
+          <div class="field-row actions-row">
+            <button id="add-item" class="primary">Add item</button>
+            <button id="clear-items">Clear items</button>
+          </div>
+
+          <div class="field-row play-controls">
+            <div class="play-group">
+              <div class="play-buttons">
+                <button id="play">Play</button>
+                <button id="pause" disabled>Pause</button>
+              </div>
+              <div class="speed-row">
+                <label class="speed">Speed
+                  <input id="speed" type="range" min="50" max="1000" step="50" value="300" />
+                </label>
+              </div>
+            </div>
+
+            <div class="controls-group">
+              <button id="step">Step</button>
+              <button id="reset">Reset</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel items-panel">
+          <h2>Items</h2>
+          <ul id="item-list"></ul>
+        </section>
+      </aside>
+
+      <section class="right-panel">
+        <div class="panel dp-panel">
+          <h2>DP Table</h2>
+          <div id="table-container"></div>
+        </div>
+
+        <div class="panel backtrack-panel">
+          <h3>Backtracking / Result</h3>
+          <div id="result"></div>
+          <div id="chosen-list"></div>
+        </div>
+        
+          <div class="panel algo-panel" id="algo-panel">
+            <h3>Algorithm &amp; Pseudocode</h3>
+            <div class="algo-scroll">
+              <p>This visualizer uses the standard dynamic programming solution for the 0-1 Knapsack problem. It fills a table dp[i][w] where
+                dp[i][w] is the maximum value achievable using the first i items and capacity w.</p>
+
+              <h4>Idea</h4>
+              <p>For each item i and capacity w, choose the maximum of:
+                <ul>
+                  <li>not taking item i: dp[i-1][w]</li>
+                  <li>taking item i (if w >= weight[i]): dp[i-1][w-weight[i]] + value[i]</li>
+                </ul>
+              </p>
+
+              <h4>Pseudocode</h4>
+              <pre><code>
+  // n = number of items, W = capacity
+  for i = 0 to n:
+    for w = 0 to W:
+      if i == 0 or w == 0:
+        dp[i][w] = 0
+      else if weight[i] <= w:
+        dp[i][w] = max(dp[i-1][w], dp[i-1][w-weight[i]] + value[i])
+      else:
+        dp[i][w] = dp[i-1][w]
+
+  // backtrack to find chosen items
+  w = W
+  for i = n down to 1:
+    if dp[i][w] != dp[i-1][w]:
+      select item i
+      w = w - weight[i]
+              </code></pre>
+
+              <h4>Complexity</h4>
+              <p>Time: O(n * W). Space: O(n * W) (can be optimized to O(W) for computing only values).</p>
+            </div>
+          </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Built for educational visualization of the 0-1 knapsack dynamic programming algorithm.</small>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
